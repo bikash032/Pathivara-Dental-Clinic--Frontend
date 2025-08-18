@@ -12,20 +12,21 @@ import AdminLayout from "@/components/pages/layout/AuthUserLayout"
 import StickyLandingPageTop from "@/pages/Landing-front-page/StickyLandingTopPage"
 import { Toaster } from "sonner"
 import { ActivationPendingPage } from "@/pages/auth/activation-account"
+import PatientManagement from "@/pages/patient.management/Patient.management"
 const router = createBrowserRouter([
   {
-path:"/account-activation",
-element:(
-  <>
-  <ActivationPendingPage/>
-  </>
-)
+    path: "/account-activation",
+    element: (
+      <>
+        <ActivationPendingPage />
+      </>
+    )
   },
   {
     path: "/",
     element: (
       <>
-        <StickyLandingPageTop/>
+        <StickyLandingPageTop />
         <LandingBody />
       </>
     ),
@@ -34,9 +35,17 @@ element:(
     path: "/login",
     element: (
       <>
-        <LoginPage/>
+        <LoginPage />
       </>
     ),
+  },
+  {
+    path: "/patient-management",
+    element: (
+      <>
+        <PatientManagement />
+      </>
+    )
   },
   {
     path: "/admin",
@@ -51,26 +60,26 @@ element:(
     element: (
       <>
 
-      <RegisterPage />
+        <RegisterPage />
       </>
     ),
   },
   {
     path: "/",
     element: <AdminLayout />,
-    children:[
+    children: [
       {
-        path:"brands",
-        element:""
+        path: "brands",
+        element: ""
       }
     ]
-   
+
   },
 ])
 
 export default function RouterConfig() {
-  return(<>
-  <Toaster/>
-  <RouterProvider router={router} />
-  </>) 
+  return (<>
+    <Toaster />
+    <RouterProvider router={router} />
+  </>)
 }
